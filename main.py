@@ -18,6 +18,7 @@
 import os
 
 SENTENCE = "Never trust a success return: verify the effect it claims — the row written, the file saved, the message sent — before you move on, or the bug will hide behind a green checkmark."
+OUTPUT_PATH = "/output/entry.txt"
 
 
 def validate_sentence(sentence):
@@ -31,9 +32,13 @@ def validate_sentence(sentence):
         raise SystemExit("entry must be exactly one sentence")
 
 
-validate_sentence(SENTENCE)
+def main():
+    validate_sentence(SENTENCE)
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        f.write(SENTENCE)
+    print(f"Wrote {len(SENTENCE)} characters to {OUTPUT_PATH}")
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(SENTENCE)
-print(f"Wrote {len(SENTENCE)} characters to /output/entry.txt")
+
+if __name__ == "__main__":
+    main()
